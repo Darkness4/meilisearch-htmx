@@ -81,6 +81,6 @@ func Handler(meili meilisearch.SearchReader) http.HandlerFunc {
 			return
 		}
 
-		w.Header().Set("Content-Type", "application/html")
+		w.Header().Set("Content-Type", "text/html")
 	}
 }

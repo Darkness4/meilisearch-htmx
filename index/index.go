@@ -13,25 +13,11 @@ import (
 
 	"github.com/rs/zerolog/log"
 	"github.com/yuin/goldmark"
-	meta "github.com/yuin/goldmark-meta"
 	"github.com/yuin/goldmark/ast"
-	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/text"
 )
 
-func BuildIndex() (index Index, err error) {
-	// Initiliaze goldmark
-	markdown := goldmark.New(
-		// Required for proper anchor IDs. If you are NOT using Goldmark to render Markdown to HTML,
-		// you'll need to implement your own solution by copying the implmentation of the Markdown-to-HTML renderer.
-		goldmark.WithParserOptions(parser.WithAutoHeadingID()),
-		goldmark.WithExtensions(
-			meta.New(
-				meta.WithStoresInDocument(),
-			),
-		),
-	)
-
+func BuildIndex(markdown goldmark.Markdown) (index Index, err error) {
 	// First, read the directory that is supposed to hold articles
 	//
 	// In my blog, articles are stored in "pages" with the following pattern:
