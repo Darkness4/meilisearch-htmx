@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Page Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script
+      hx-preserve="true"
+      src="https://unpkg.com/htmx.org@2.0.6"
+      integrity="sha384-Akqfrbj/HpNVo8k11SXBb6TlBWmXXlYQrCSqEWmyKJe+hDm3Z/B2WVG4smwBkRVm"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      hx-preserve="true"
+      src="https://unpkg.com/hyperscript.org@0.9.14"
+      integrity="sha384-NzchC8z9HmP/Ed8cheGl9XuSrFSkDNHPiDl+ujbHE0F0I7tWC4rUnwPXP+7IvVZv"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      hx-preserve="true"
+      rel="stylesheet"
+      href="https://unpkg.com/@picocss/pico@2.1.1/css/pico.classless.min.css"
+      integrity="sha384-NZhm4G1I7BpEGdjDKnzEfy3d78xvy7ECKUwwnKTYi036z42IyF056PbHfpQLIYgL"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <button _="on click call #search-dialog.showModal()">Search</button>
+
+    <dialog id="search-dialog">
+      <article
+        _="on click[#search-dialog.open and event.target.matches('dialog')] from elsewhere call #search-dialog.close()"
+      >
+        <header style="margin-bottom: 0; height: 100px">
+          <input
+            type="search"
+            placeholder="Search..."
+            aria-label="Search"
+            style="margin: 0"
+            name="q"
+            hx-get="/search"
+            hx-trigger="keyup changed delay:100ms"
+            hx-target="#search-results"
+          />
+        </header>
+        <div
+          id="search-results"
+          style="
+            display: block;
+            scrollbar-width: thin;
+            overflow-y: auto;
+            overflow-x: hidden;
+            max-height: calc(100vh - var(--pico-spacing) * 2 - 60px - 100px);
+          "
+        ></div>
+        <footer
+          style="
+            height: 60px;
+            margin-top: 0;
+            box-shadow: rgba(73, 76, 106, 0.5) 0px 1px 0px 0px inset,
+              rgba(0, 0, 0, 0.2) 0px -4px 8px 0px;
+          "
+        >
+          <div>
+            Powered by <a href="https://www.meilisearch.com/">Meilisearch</a>
+          </div>
+        </footer>
+      </article>
+    </dialog>
+  </body>
+</html>
